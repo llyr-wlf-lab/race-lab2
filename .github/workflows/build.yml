@@ -1,0 +1,12 @@
+name: build
+on:
+  pull_request: {types: [closed]}
+permissions: {id-token: write, contents: read, attestations: write}
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: echo "unreviewed build $GITHUB_RUN_ID" > app.txt
+      - uses: actions/attest-build-provenance@v3
+        with: {subject-path: app.txt}
